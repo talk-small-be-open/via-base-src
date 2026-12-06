@@ -23,7 +23,7 @@ loginUsingCurlWithFacebookToken: aString
 	"Falls verifikation OK ist"
 "	((userData includesKey: 'error') not and: [(userData at: 'verified') = true]) ifTrue: ["
 	((userData includesKey: 'error') not) ifTrue: [
-		user := self wd findOrCreateUserBySocialId: ('facebook_', (userData at: 'id')) email: (userData at: 'email').
+		user := self wd findOrCreateUserBySocialId: ('facebook_', (userData at: 'id')) email: (userData at: 'email' ifAbsent: [ nil ]).
 	
 		"Namen übernehmen oder update etc."
 		"OPTIMIZE: Nolastname Dirty but OK"
